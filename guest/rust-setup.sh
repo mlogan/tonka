@@ -62,7 +62,7 @@ if [[ -x /opt/homebrew/bin/sccache ]]; then
 fi
 rm -rf "$HOME/Library/Caches/Mozilla.sccache" \
     "$HOME/Library/Application Support/Mozilla.sccache" \
-    "$HOME/.tonka/sccache-gc.sh"
+    "$HOME/.tonka/sccache-gc.sh" "$HOME/.tonka/sccache-gc.log"
 
 # The size cap is the primary bound: the kache daemon evicts entries once the
 # store exceeds it. The daily job below handles low disk space.
