@@ -118,7 +118,7 @@ work, and links to its PRs.
 Columns:
 - **Needs input**: Claude has finished its turn or asked a question. Completed
   projects (every PR merged) also appear here; Enter offers to delete them.
-- **Working**: Claude is in the middle of a turn.
+- **Working**: Claude is in the middle of a turn, or is waiting for its background agents.
 - **In review**: the project has an open PR, and Claude is not working or waiting for you.
 - **Idle**: no Claude is running and the project has no open PR.
 

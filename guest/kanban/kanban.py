@@ -213,7 +213,7 @@ def newest_transcript(path):
 
 
 def transcript_state(transcript):
-    """Infers "working" or "waiting" from the end of a Claude transcript."""
+    """Infers "working", "agents" or "waiting" from the end of a Claude transcript."""
     try:
         with open(transcript, "rb") as f:
             f.seek(0, os.SEEK_END)
@@ -230,7 +230,7 @@ def transcript_state(transcript):
         kind = entry.get("type")
         # Claude Code records the duration of every turn when the turn ends.
         if kind == "system" and entry.get("subtype") == "turn_duration":
-            return "waiting"
+            return "agents" if entry.get("pendingBackgroundAgentCount") else "waiting"
         if kind not in ("user", "assistant") or entry.get("isMeta"):
             continue
         message = entry.get("message") or {}
@@ -344,7 +344,9 @@ class Card:
             state = self.external_state
         else:
             return REVIEW if self.has_open_pr() or self.status == "review" else IDLE
-        if state == "working":
+        # "agents" means the turn ended but background agents will resume it. Claude may still
+        # have ended that turn with a question for the user.
+        if state == "working" or (state == "agents" and self.status != "needs-input"):
             return WORKING
         if self.status == "review" or (self.has_open_pr() and self.status != "needs-input"):
             return REVIEW
